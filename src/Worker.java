@@ -23,8 +23,64 @@ public class Worker extends Person{
         this.hourlyPayRate = hourlyPayRate;
     }
 
+    /**
+     * @param hoursWorked Double Hours worked in a week
+     * @return Double money earned in a week
+     */
+    public double calculateWeeklyPay(double hoursWorked){
+        double hoursOvertime = hoursWorked - 40;
+        if (hoursOvertime <= 0){
+            return hoursWorked * hourlyPayRate;
+        }
+        else{
+            return (40 * hourlyPayRate) + (hoursOvertime * (hourlyPayRate * 1.5));
+        }
+    }
+
+    /**
+     * @param hoursWorked Double Hours worked in a week
+     */
+    public void displayWeeklyPay(double hoursWorked){
+        double weeklyPay = calculateWeeklyPay(hoursWorked);
+        double hoursOvertime = hoursWorked - 40;
+        if (hoursOvertime <= 0){
+            System.out.println(this.getFullName() + " Worked " + hoursWorked + " regular hours and made: $" + weeklyPay);
+        }
+        else{
+            System.out.println(this.getFullName() + " Worked " + 40.0 + " regular hours and " + hoursOvertime + " overtime hours and made: $" + weeklyPay);
+        }
+    }
+
+    //Override Functions
+
     @Override
     public String toString() {
-        return "Worker{" + super.toString() +  " hourlyPayRate=" + hourlyPayRate + "}";
+        return "Worker{" + "IDNum='" + super.getID() + '\'' + ", firstName='" + super.getFirstName() + '\'' + ", lastName='" + super.getLastName() + '\'' + ", title='" + super.getTitle() + '\'' + ", YOB='" + super.getYOB() + '\'' + ", hourlyPayRate='" + hourlyPayRate + "'}";
+    }
+    @Override
+    public String toCSVDataString() {
+        return super.toCSVDataString() + "," + hourlyPayRate;
+    }
+    @Override
+    public String toXMLDataString() {
+        return "<Worker>" +
+                "<ID>" + super.getID() + "</ID>" +
+                "<firstName>" + super.getFirstName() + "</firstName>" +
+                "<lastName>" + super.getLastName() + "</lastName>" +
+                "<title>" + super.getTitle() + "</title>" +
+                "<YOB>" + super.getYOB() + "</YOB>" +
+                "<hourlyPayRate>" + hourlyPayRate + "</hourlyPayRate>" +
+                "</Worker>";
+    }
+    @Override
+    public String toJSONDataString() {
+        return "{" +
+                "\"ID\":\"" + super.getID() + "\"," +
+                "\"firstName\":\"" + super.getFirstName() + "\"," +
+                "\"lastName\":\"" + super.getLastName() + "\"," +
+                "\"title\":\"" + super.getTitle() + "\"," +
+                "\"YOB\":" + super.getYOB() + "\"," +
+                "\"hourlyPayRate\":\"" + hourlyPayRate +
+                "}";
     }
 }
